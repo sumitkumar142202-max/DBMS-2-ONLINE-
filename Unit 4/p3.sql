@@ -1,0 +1,17 @@
+SET SERVEROUTPUT ON;
+
+CREATE OR REPLACE FUNCTION square(n NUMBER) RETURN NUMBER IS
+BEGIN
+  RETURN n * n;
+END;
+/
+
+DECLARE
+  x NUMBER;
+BEGIN
+  x := square(&num);
+  DBMS_OUTPUT.PUT_LINE('Square = ' || x);
+END;
+/
+
+SELECT square(5) FROM DUAL;
