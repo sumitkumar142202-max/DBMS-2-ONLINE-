@@ -1,0 +1,16 @@
+SET SERVEROUTPUT ON;
+
+DECLARE
+  nm STAFF.SName%TYPE;
+  code NUMBER;
+  msg VARCHAR2(100);
+BEGIN
+  SELECT SName INTO nm FROM STAFF WHERE SID = 999;
+EXCEPTION
+  WHEN OTHERS THEN
+    code := SQLCODE;
+    msg := SQLERRM;
+    DBMS_OUTPUT.PUT_LINE('Error code : ' || code);
+    DBMS_OUTPUT.PUT_LINE('Error message : ' || msg);
+END;
+/
