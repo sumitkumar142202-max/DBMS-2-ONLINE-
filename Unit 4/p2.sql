@@ -1,0 +1,21 @@
+SET SERVEROUTPUT ON;
+
+CREATE OR REPLACE PROCEDURE search_staff(id IN NUMBER, nm OUT VARCHAR2) AS
+BEGIN
+  SELECT SName INTO nm FROM STAFF WHERE SID = id;
+EXCEPTION
+  WHEN NO_DATA_FOUND THEN
+    nm := NULL;
+    DBMS_OUTPUT.PUT_LINE('Staff id ' || id || ' not found');
+END;
+/
+
+DECLARE
+  n VARCHAR2(30);
+BEGIN
+  search_staff(&sid, n);
+  IF n IS NOT NULL THEN
+    DBMS_OUTPUT.PUT_LINE('Name = ' || n);
+  END IF;
+END;
+/
